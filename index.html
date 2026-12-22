@@ -96,7 +96,6 @@ function ensureAudio() {
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
-// Оглушительный вой: много осцилляторов + белый шум
 function startNightmareAudio() {
   ensureAudio();
   const ctx = audioCtx;
@@ -106,7 +105,6 @@ function startNightmareAudio() {
   master.gain.value = 0.35;
   master.connect(ctx.destination);
 
-  // Белый шум
   const bufferSize = ctx.sampleRate * 2;
   const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = noiseBuffer.getChannelData(0);
@@ -137,7 +135,6 @@ function startNightmareAudio() {
     voices.push(o, lfo);
   }
 
-  // Рваная вибрация
   if (navigator.vibrate) {
     let playing = true;
     const buzz = () => {
@@ -150,7 +147,6 @@ function startNightmareAudio() {
     buzz();
   }
 
-  // Остановка через 40 секунд
   setTimeout(() => {
     voices.forEach(v => { try { v.stop(); } catch(e){} });
     try { noise.stop(); } catch(e){}
@@ -196,13 +192,11 @@ function startNightmare() {
     lines += makeNoiseLines(3);
     term.textContent += lines;
     lines = "";
-    // Держим только последние ~50 строк, чтобы не переполнить
     const all = term.textContent.split("\n");
     if (all.length > 60) term.textContent = all.slice(-60).join("\n");
     term.scrollTop = term.scrollHeight;
   }, 180);
 
-  // Через 12 секунд — «взрыв»
   setTimeout(() => {
     clearInterval(interval);
     term.textContent = "> СИСТЕМА ВЗЛОМАНА. ШУТКА. НАЖМИ НАЗАД.";
